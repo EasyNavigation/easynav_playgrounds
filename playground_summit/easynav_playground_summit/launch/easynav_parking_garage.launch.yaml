@@ -30,10 +30,12 @@ launch:
     name: world
     default: $(find-pkg-share easynav_playground_summit_worlds)/worlds/parking_garage.world
     description: Gazebo world file
+- arg: {name: world_name, default: parking_garage_world, description: Name of the world inside the world file}
 
 - include:
     file: $(find-pkg-share easynav_playground_summit)/launch/easynav_gazebo_sim.launch.yaml
     arg:
     - {name: world, value: $(var world)}
+    - {name: world_name, value: $(var world_name)}
     - {name: params_file, value: $(var params_file)}
     - {name: rviz_config, value: $(var rviz_config)}

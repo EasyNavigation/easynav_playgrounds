@@ -20,6 +20,7 @@ launch:
     default: $(find-pkg-share easynav_playground_aerial_worlds)/worlds/nathan_benderson_town.sdf
     description: Gazebo world file
 - arg: {name: gui, default: 'true', description: Set to false to run Gazebo headless}
+- arg: {name: world_name, default: nathan_benderson_town, description: Name of the world inside the world file}
 - arg: {name: x, default: '-65.0'}
 - arg: {name: y, default: '880.0'}
 - arg: {name: z, default: '6.0'}
@@ -30,6 +31,7 @@ launch:
     arg:
     - {name: world, value: $(var world)}
     - {name: gui, value: $(var gui)}
+    - {name: world_name, value: $(var world_name)}
 
 - include:
     file: $(find-pkg-share easynav_playground_aerial_worlds)/launch/ufo.launch.yaml

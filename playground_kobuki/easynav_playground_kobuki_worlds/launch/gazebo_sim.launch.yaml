@@ -20,6 +20,7 @@ launch:
     default: $(find-pkg-share easynav_playground_kobuki_worlds)/worlds/small_house.world
     description: Gazebo world file
 - arg: {name: gui, default: 'true', description: Set to false to run Gazebo headless}
+- arg: {name: world_name, default: default, description: Name of the world inside the world file}
 - arg: {name: lidar_range, default: '12.0', description: Maximum lidar range (m)}
 - arg: {name: camera, default: 'false', description: Enable the RGBD camera}
 
@@ -28,6 +29,7 @@ launch:
     arg:
     - {name: world, value: $(var world)}
     - {name: gui, value: $(var gui)}
+    - {name: world_name, value: $(var world_name)}
 
 - include:
     file: $(find-pkg-share easynav_playground_kobuki_worlds)/launch/kobuki.launch.yaml

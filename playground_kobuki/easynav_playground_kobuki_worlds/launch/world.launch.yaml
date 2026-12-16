@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Gazebo server (+ optional client) and the /clock bridge, no robots.
+# Gazebo server (+ optional client) and the /clock and world control bridges, no robots.
 
 launch:
 - arg:
@@ -20,6 +20,7 @@ launch:
     default: $(find-pkg-share easynav_playground_kobuki_worlds)/worlds/small_house.world
     description: Gazebo world file
 - arg: {name: gui, default: 'true', description: Set to false to run Gazebo headless}
+- arg: {name: world_name, default: default, description: Name of the world inside the world file}
 
 # Gazebo finds the house models here
 - set_env:
@@ -56,3 +57,12 @@ launch:
     param:
     - {name: config_file, value: $(find-pkg-share easynav_playground_kobuki_worlds)/config/bridge/clock_bridge.yaml}
     - {name: use_sim_time, value: true}
+
+# The world's control service (pause, step, run to a time), for whoever drives the
+# simulation in lockstep (e.g. CROM: crom clock pin gazebo <world_name>).
+- node:
+    pkg: ros_gz_bridge
+    exec: parameter_bridge
+    name: bridge_ros_gz_control
+    output: screen
+    args: /world/$(var world_name)/control@ros_gz_interfaces/srv/ControlWorld

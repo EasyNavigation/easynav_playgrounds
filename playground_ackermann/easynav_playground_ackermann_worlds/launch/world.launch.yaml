@@ -20,6 +20,7 @@ launch:
     default: $(find-pkg-share easynav_playground_ackermann_worlds)/worlds/sonoma_raceway.sdf
     description: Gazebo world file
 - arg: {name: gui, default: 'true', description: Set to false to run Gazebo headless}
+- arg: {name: world_name, default: sonoma_raceway, description: Name of the world inside the world file}
 
 # Gazebo finds the raceway model here, and its system plugins (gz_ros2_control) in the
 # library path, as ros_gz_sim's gz_sim.launch.py does
@@ -47,3 +48,12 @@ launch:
     cmd: bash -c 'set -m; gz sim -g & p=$!; trap "trap true INT; kill -TERM -- -$p; wait $p; while kill -0 -- -$p 2>/dev/null; do sleep 0.2; done; exit 0" INT; trap "kill -KILL -- -$p" TERM; wait $p'
     sigterm_timeout: 10.0
     output: screen
+
+# The world's control service (pause, step, run to a time), for whoever drives the
+# simulation in lockstep (e.g. CROM: crom clock pin gazebo <world_name>).
+- node:
+    pkg: ros_gz_bridge
+    exec: parameter_bridge
+    name: bridge_ros_gz_control
+    output: screen
+    args: /world/$(var world_name)/control@ros_gz_interfaces/srv/ControlWorld
