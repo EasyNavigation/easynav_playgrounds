@@ -75,7 +75,15 @@ All of them use the `maps/home.map` simple map.
 | `gui` | `true` | Set to `false` to run Gazebo headless |
 | `rviz` | `true` | Set to `false` to skip RViz2 |
 | `lidar_range` | `12.0` | Maximum lidar range, in meters |
+| `lidar3d` | `false` | Enable a 16-channel 3D lidar on top, besides the 2D one, and add it to EasyNav's sensors (`lidar3d_params_file`) |
+| `lidar3d_params_file` | `params/lidar3d.params.yaml` | EasyNav parameters loaded after `params_file` when `lidar3d` is true |
 | `camera` | `false` | Enable the RGBD camera |
+
+With `lidar3d:=true`, `params/lidar3d.params.yaml` adds the sensor `lidar3d` (`lidar3d/points`) to those of `params_file`, which it assumes are only `laser1`; it crops the robot itself out of the cloud (`crop_robot`), which needs EasyNavigation#180. For example:
+
+```bash
+ros2 launch easynav_playground_kobuki easynav_costmap_rpp.launch.yaml lidar3d:=true
+```
 
 For example, to run headless with your own parameters:
 

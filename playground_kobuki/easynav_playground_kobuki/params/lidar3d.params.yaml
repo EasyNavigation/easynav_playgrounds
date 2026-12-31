@@ -1,0 +1,19 @@
+# The 3D lidar of the playground (lidar3d:=true), on top of a params file whose only sensor is
+# laser1 (e.g. costmap.rpp.params.yaml). easynav_gazebo_sim.launch.yaml loads it after
+# params_file when lidar3d is true; by hand:
+#
+#   system_main --ros-args --params-file costmap.rpp.params.yaml \
+#     --params-file lidar3d.params.yaml
+#
+# crop_robot needs EasyNavigation#180.
+
+sensors_node:
+  ros__parameters:
+    sensors: [laser1, lidar3d]
+    # 16 channels at the back of the top plate, down to -30 degrees.
+    lidar3d:
+      topic: lidar3d/points
+      type: sensor_msgs/msg/PointCloud2
+      # It sees the top plate and the 2D lidar: what is on the robot is left out.
+      crop_robot: true
+      crop_margin: 0.05

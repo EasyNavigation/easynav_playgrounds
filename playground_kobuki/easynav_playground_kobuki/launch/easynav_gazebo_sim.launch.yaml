@@ -27,6 +27,11 @@ launch:
 - arg: {name: gui, default: 'true', description: Set to false to run Gazebo headless}
 - arg: {name: rviz, default: 'true', description: Start RViz2}
 - arg: {name: lidar_range, default: '12.0', description: Maximum lidar range (m)}
+- arg: {name: lidar3d, default: 'false', description: 'Enable a 16-channel 3D lidar on top (lidar3d/points)'}
+- arg:
+    name: lidar3d_params_file
+    default: $(find-pkg-share easynav_playground_kobuki)/params/lidar3d.params.yaml
+    description: EasyNav parameters loaded after params_file when lidar3d is true
 - arg: {name: camera, default: 'false', description: Enable the RGBD camera}
 
 - include:
@@ -34,6 +39,7 @@ launch:
     arg:
     - {name: gui, value: $(var gui)}
     - {name: lidar_range, value: $(var lidar_range)}
+    - {name: lidar3d, value: $(var lidar3d)}
     - {name: camera, value: $(var camera)}
 
 # Give Gazebo time to come up before starting EasyNav
@@ -41,12 +47,23 @@ launch:
     period: 5.0
     children:
     - node:
+        unless: $(var lidar3d)
         pkg: easynav_system
         exec: system_main
         output: screen
         on_exit: shutdown
         param:
         - from: $(var params_file)
+    # With the 3D lidar, its sensor too
+    - node:
+        if: $(var lidar3d)
+        pkg: easynav_system
+        exec: system_main
+        output: screen
+        on_exit: shutdown
+        param:
+        - from: $(var params_file)
+        - from: $(var lidar3d_params_file)
 
 - node:
     if: $(var rviz)

@@ -7,6 +7,7 @@
 <robot name="kobuki" xmlns:xacro="http://ros.org/wiki/xacro" >
 
   <xacro:arg name="lidar" default="false" />
+  <xacro:arg name="lidar3d" default="false" />
   <xacro:arg name="camera" default="false" />
   <xacro:arg name="structure" default="false" />
   <xacro:arg name="lidar_range" default="12.0" />
@@ -75,6 +76,11 @@
     </xacro:if>
   </xacro:if>
 
+  <xacro:if value="$(arg lidar3d)">
+    <xacro:include filename="$(find easynav_playground_kobuki_description)/urdf/sensors/lidar3d.urdf.xacro"/>
+    <xacro:sensor_lidar3d namespace="$(arg namespace)"/>
+  </xacro:if>
+
   <xacro:if value="$(arg camera)">
     <xacro:include filename="$(find easynav_playground_kobuki_description)/urdf/sensors/asus_xtion_pro.urdf.xacro"/>
     <xacro:sensor_asus_xtion_pro parent="$(arg namespace)base_link" namespace="$(arg namespace)"/>
@@ -82,7 +88,7 @@
 
   <xacro:if value="$(arg gazebo)">
     <xacro:include filename="$(find easynav_playground_kobuki_description)/urdf/kobuki_gazebo.urdf.xacro"/>
-    <xacro:kobuki_gazebo lidar="$(arg lidar)" camera="$(arg camera)" namespace="$(arg namespace)" tf_namespace="$(arg tf_namespace)" lidar_range="$(arg lidar_range)"/>
+    <xacro:kobuki_gazebo lidar="$(arg lidar)" lidar3d="$(arg lidar3d)" camera="$(arg camera)" namespace="$(arg namespace)" tf_namespace="$(arg tf_namespace)" lidar_range="$(arg lidar_range)"/>
   </xacro:if>
   
 </robot>
