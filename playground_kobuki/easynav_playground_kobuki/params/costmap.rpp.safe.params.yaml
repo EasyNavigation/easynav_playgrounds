@@ -24,7 +24,7 @@ controller_node:
       rt_freq: 30.0
       plugin: easynav_regulated_pp_controller/RegulatedPurePursuitController
       # Area where obstacles regulate the velocity.
-      robot_radius: 0.30
+      robot_radius: 0.20         # robot_geometry.radius
       safety_margin: 0.05
       use_dynamic_window: false
       allow_reversing: false
@@ -116,8 +116,8 @@ system_node:
   ros__parameters:
     # The robot's shape, shared by every component (collision checking, inflation, recovery...).
     robot_geometry:
-      radius: 0.3
-      inscribed_radius: 0.25  # largest circle inside the robot
+      radius: 0.2                # the Kobuki, 0.35 m across, with a little room
+      inscribed_radius: 0.2      # largest circle inside the robot
       height: 0.5
     use_sim_time: true
     use_real_time: true  # Required in safety mode
@@ -156,7 +156,7 @@ recovery_node:
         plugin: easynav_diagnostic_recovery/NoPathEvaluator
       obstacle_close:
         plugin: easynav_diagnostic_recovery/ObstacleTooCloseEvaluator
-        safe_distance: 0.4
+        safe_distance: 0.1
         debounce_duration: 0.5
       controller_stuck:
         plugin: easynav_diagnostic_recovery/ControllerStuckEvaluator
@@ -176,7 +176,7 @@ recovery_node:
       retreat:
         plugin: easynav_diagnostic_recovery/SafeRetreatRecovery
         priority: 10
-        safe_distance: 0.5
+        safe_distance: 0.2
         retreat_speed: 0.1
       amcl_relocalize:
         plugin: easynav_costmap_localizer/AmclRelocalizeMitigation

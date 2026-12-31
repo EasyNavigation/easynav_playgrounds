@@ -154,7 +154,7 @@ recovery_node:
         plugin: easynav_diagnostic_recovery/NoPathEvaluator
       obstacle_close:
         plugin: easynav_diagnostic_recovery/ObstacleTooCloseEvaluator
-        safe_distance: 0.228        # 0.178 m body radius + 0.05 m clearance
+        safe_distance: 0.05         # free space around the robot's outline
         debounce_duration: 0.5      # ...for this long (s)
       controller_stuck:
         plugin: easynav_diagnostic_recovery/ControllerStuckEvaluator
@@ -178,7 +178,7 @@ recovery_node:
       retreat:
         plugin: easynav_diagnostic_recovery/SafeRetreatRecovery
         priority: 10
-        safe_distance: 0.5          # > obstacle_close.safe_distance, so it does not re-trigger
+        safe_distance: 0.2          # > obstacle_close.safe_distance, so it does not re-trigger
         retreat_speed: 0.1
       amcl_relocalize:
         plugin: easynav_costmap_localizer/AmclRelocalizeMitigation

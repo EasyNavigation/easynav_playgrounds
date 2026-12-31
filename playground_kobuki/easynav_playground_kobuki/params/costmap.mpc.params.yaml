@@ -84,8 +84,8 @@ system_node:
   ros__parameters:
     # The robot's shape, shared by every component (collision checking, inflation, recovery...).
     robot_geometry:
-      radius: 0.3
-      inscribed_radius: 0.25  # largest circle inside the robot
+      radius: 0.2                # the Kobuki, 0.35 m across, with a little room
+      inscribed_radius: 0.2      # largest circle inside the robot
       height: 0.5
     use_sim_time: true
     use_real_time: true
@@ -117,7 +117,7 @@ recovery_node:
         plugin: easynav_diagnostic_recovery/NoPathEvaluator
       obstacle_close:
         plugin: easynav_diagnostic_recovery/ObstacleTooCloseEvaluator
-        safe_distance: 0.4          # ERROR if stopped this close to an obstacle...
+        safe_distance: 0.1          # ERROR if stopped with less free space around the robot...
         debounce_duration: 0.5      # ...for this long (s)
       controller_stuck:
         plugin: easynav_diagnostic_recovery/ControllerStuckEvaluator
@@ -140,7 +140,7 @@ recovery_node:
       retreat:
         plugin: easynav_diagnostic_recovery/SafeRetreatRecovery
         priority: 10
-        safe_distance: 0.5          # > obstacle_close.safe_distance, so it does not re-trigger
+        safe_distance: 0.2          # > obstacle_close.safe_distance, so it does not re-trigger
         retreat_speed: 0.1
       amcl_relocalize:
         plugin: easynav_costmap_localizer/AmclRelocalizeMitigation
