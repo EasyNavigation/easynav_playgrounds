@@ -16,7 +16,7 @@ controller_node:
       rt_freq: 30.0
       plugin: easynav_regulated_pp_controller/RegulatedPurePursuitController
       # Area where obstacles regulate the velocity.
-      robot_radius: 0.30
+      robot_radius: 0.20         # robot_geometry.radius
       safety_margin: 0.05
       use_dynamic_window: false
       allow_reversing: false
@@ -120,8 +120,8 @@ system_node:
   ros__parameters:
     # The robot's shape, shared by every component (collision checking, inflation, recovery...).
     robot_geometry:
-      radius: 0.3
-      inscribed_radius: 0.25  # largest circle inside the robot
+      radius: 0.2                # the Kobuki, 0.35 m across, with a little room
+      inscribed_radius: 0.2      # largest circle inside the robot
       height: 0.5
     use_sim_time: true
     use_real_time: true

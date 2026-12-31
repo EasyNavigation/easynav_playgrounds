@@ -87,7 +87,7 @@ system_node:
   ros__parameters:
     # The robot's shape, shared by every component (collision checking, inflation, recovery...).
     robot_geometry:
-      radius: 0.25
+      radius: 0.2                # the Kobuki, 0.35 m across, with a little room
       height: 0.5
     use_sim_time: true
     position_tolerance: 0.3

@@ -18,7 +18,7 @@ controller_node:
       # Differential: vx and wz, facing along the path. Sampling, horizon and weights: the
       # plugin defaults.
       motion_model: diff
-      safety_radius: 0.45       # robot_geometry.radius 0.3 + 0.15 m
+      safety_radius: 0.35       # robot_geometry.radius 0.2 + 0.15 m
 
 localizer_node:
   ros__parameters:
@@ -84,8 +84,8 @@ system_node:
   ros__parameters:
     # The robot's shape, shared by every component (collision checking, inflation, recovery...).
     robot_geometry:
-      radius: 0.3
-      inscribed_radius: 0.25  # largest circle inside the robot
+      radius: 0.2                # the Kobuki, 0.35 m across, with a little room
+      inscribed_radius: 0.2      # largest circle inside the robot
       height: 0.5
     use_sim_time: true
     use_real_time: true
