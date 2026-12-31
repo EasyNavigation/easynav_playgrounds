@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<robot name="sensor_lidar3d" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- A 16-channel 3D lidar at the back of the top plate, above the 2D lidar. -->
+  <xacro:macro name="sensor_lidar3d" params="namespace">
+
+    <link name="${namespace}lidar3d_link">
+      <visual>
+        <geometry>
+          <cylinder length="0.07" radius="0.05"/>
+        </geometry>
+        <origin xyz="0 0 -0.035" rpy="0 0 0"/>
+        <material name="lidar3d_grey">
+          <color rgba="0.3 0.3 0.3 1.0"/>
+        </material>
+      </visual>
+      <inertial>
+        <mass value="0.0001"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+      </inertial>
+    </link>
+
+    <joint name="${namespace}lidar3d_joint" type="fixed">
+      <origin xyz="-0.08 0.0 0.47" rpy="0 0 0"/>
+      <parent link="${namespace}base_link"/>
+      <child link="${namespace}lidar3d_link"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

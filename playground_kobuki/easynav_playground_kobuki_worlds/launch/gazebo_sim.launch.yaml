@@ -21,6 +21,7 @@ launch:
     description: Gazebo world file
 - arg: {name: gui, default: 'true', description: Set to false to run Gazebo headless}
 - arg: {name: lidar_range, default: '12.0', description: Maximum lidar range (m)}
+- arg: {name: lidar3d, default: 'false', description: 'Enable a 16-channel 3D lidar on top (lidar3d/points)'}
 - arg: {name: camera, default: 'false', description: Enable the RGBD camera}
 
 - include:
@@ -33,4 +34,5 @@ launch:
     file: $(find-pkg-share easynav_playground_kobuki_worlds)/launch/kobuki.launch.yaml
     arg:
     - {name: lidar_range, value: $(var lidar_range)}
+    - {name: lidar3d, value: $(var lidar3d)}
     - {name: camera, value: $(var camera)}
