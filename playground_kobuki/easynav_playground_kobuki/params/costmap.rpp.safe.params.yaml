@@ -156,7 +156,7 @@ recovery_node:
         plugin: easynav_diagnostic_recovery/NoPathEvaluator
       obstacle_close:
         plugin: easynav_diagnostic_recovery/ObstacleTooCloseEvaluator
-        safe_distance: 0.4
+        safe_distance: 0.1
         debounce_duration: 0.5
       controller_stuck:
         plugin: easynav_diagnostic_recovery/ControllerStuckEvaluator
@@ -176,7 +176,7 @@ recovery_node:
       retreat:
         plugin: easynav_diagnostic_recovery/SafeRetreatRecovery
         priority: 10
-        safe_distance: 0.5
+        safe_distance: 0.2
         retreat_speed: 0.1
       amcl_relocalize:
         plugin: easynav_costmap_localizer/AmclRelocalizeMitigation
