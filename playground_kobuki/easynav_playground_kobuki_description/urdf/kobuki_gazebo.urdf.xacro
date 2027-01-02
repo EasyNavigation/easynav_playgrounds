@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 
 <robot name="kobuki_gazebo" xmlns:xacro="http://ros.org/wiki/xacro">
-  <xacro:macro name="kobuki_gazebo" params="lidar camera namespace tf_namespace lidar_range:=12.0">
+  <xacro:macro name="kobuki_gazebo" params="lidar lidar3d camera namespace tf_namespace lidar_range:=12.0">
 
     <gazebo>
       <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
@@ -59,6 +59,46 @@
               </noise>
             </lidar>
           </sensor>
+      </gazebo>
+    </xacro:if>
+
+    <xacro:if value="$(arg lidar3d)">
+      <gazebo reference="$(arg namespace)lidar3d_link">
+        <sensor name="$(arg namespace)kobuki_lidar3d" type="gpu_lidar">
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+          <update_rate>10</update_rate>
+          <!-- The cloud is published on <topic>/points. -->
+          <topic>$(arg namespace)lidar3d</topic>
+          <gz_frame_id>$(arg namespace)lidar3d_link</gz_frame_id>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1.0</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+              <!-- Down to -30 degrees: it sees the top of the robot, which has to be cropped. -->
+              <vertical>
+                <samples>16</samples>
+                <resolution>1.0</resolution>
+                <min_angle>-0.5236</min_angle>
+                <max_angle>0.2618</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.05</min>
+              <max>$(arg lidar_range)</max>
+              <resolution>0.01</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </lidar>
+        </sensor>
       </gazebo>
     </xacro:if>
 

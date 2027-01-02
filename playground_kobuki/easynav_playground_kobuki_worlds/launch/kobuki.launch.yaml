@@ -26,6 +26,7 @@ launch:
 - arg: {name: Y, default: '0.0'}
 - arg: {name: lidar, default: 'true', description: Enable the lidar}
 - arg: {name: lidar_range, default: '12.0', description: Maximum lidar range (m)}
+- arg: {name: lidar3d, default: 'false', description: 'Enable a 16-channel 3D lidar on top (lidar3d/points)'}
 - arg: {name: lidar_target, default: 'false', description: 'A cylinder at lidar height, so other robots'' lidars see this one'}
 - arg: {name: camera, default: 'false', description: Enable the RGBD camera}
 - arg: {name: structure, default: 'true', description: Mount the hexagon plates and poles}
@@ -50,7 +51,7 @@ launch:
         type: str
         value: >-
           $(command 'xacro $(find-pkg-share easynav_playground_kobuki_description)/urdf/kobuki.urdf.xacro
-          gazebo:=true lidar:=$(var lidar) lidar_range:=$(var lidar_range) lidar_target:=$(var lidar_target)
+          gazebo:=true lidar:=$(var lidar) lidar3d:=$(var lidar3d) lidar_range:=$(var lidar_range) lidar_target:=$(var lidar_target)
           camera:=$(var camera) structure:=$(var structure)
           namespace:=$(var prefix) tf_namespace:=$(var prefix)')
       - {name: use_sim_time, value: $(var use_sim_time)}
@@ -70,6 +71,17 @@ launch:
       output: screen
       param:
       - {name: config_file, value: $(find-pkg-share easynav_playground_kobuki_worlds)/config/bridge/kobuki_bridge.yaml}
+      - {name: expand_gz_topic_names, value: true}
+      - {name: use_sim_time, value: $(var use_sim_time)}
+
+  - node:
+      if: $(var lidar3d)
+      pkg: ros_gz_bridge
+      exec: parameter_bridge
+      name: bridge_ros_gz_lidar3d
+      output: screen
+      param:
+      - {name: config_file, value: $(find-pkg-share easynav_playground_kobuki_worlds)/config/bridge/kobuki_lidar3d_bridge.yaml}
       - {name: expand_gz_topic_names, value: true}
       - {name: use_sim_time, value: $(var use_sim_time)}
 

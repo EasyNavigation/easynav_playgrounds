@@ -75,6 +75,7 @@ All of them use the `maps/home.map` simple map.
 | `gui` | `true` | Set to `false` to run Gazebo headless |
 | `rviz` | `true` | Set to `false` to skip RViz2 |
 | `lidar_range` | `12.0` | Maximum lidar range, in meters |
+| `lidar3d` | `false` | Enable a 16-channel 3D lidar on top, besides the 2D one |
 | `camera` | `false` | Enable the RGBD camera |
 
 For example, to run headless with your own parameters:
